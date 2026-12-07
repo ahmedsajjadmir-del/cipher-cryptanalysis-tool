@@ -56,8 +56,12 @@ bool readInt(const char* prompt, int* value)
 
 void showMenu()
 {
-    cout << "\n========== CipherLab ==========" << endl;
-    cout << "1. Enter text" << endl;
+    cout << "====================================================\n";
+    cout << "                  >> CIPHERLAB <<\n";
+    cout << "====================================================\n";
+    cout << "  Caesar | Vigenere | Frequency Analysis | Cracking\n";
+    cout << "----------------------------------------------------\n";
+    cout << "1. change text" << endl;
     cout << "2. Choose cipher and key" << endl;
     cout << "3. Encrypt current text" << endl;
     cout << "4. Decrypt current text" << endl;
@@ -97,10 +101,8 @@ void chooseCipher(CipherSession* s)
         cout << "Invalid cipher choice." << endl;
         return;
     }
-
-    char input[MAX_KEY];
-
-    if (type == 1)
+      char input[MAX_KEY];
+   if (type == 1)
     {
         int shift;
         if (!readInt("Enter shift number (e.g. 3): ", &shift))
@@ -118,6 +120,7 @@ void chooseCipher(CipherSession* s)
             cout << "Invalid keyword. Use letters only, no spaces." << endl;
             return;
         }
+        
         copyString(input, s->key, MAX_KEY);
     }
     else
@@ -169,7 +172,7 @@ void applyCipher(CipherSession* s, bool encrypt)
 
     cout << (encrypt ? "Encrypted text: " : "Decrypted text: ") << s->text << endl;
 }
-
+//start
 void showFrequencies(const CipherSession* s)
 {
     if (s->text[0] == '\0')
@@ -192,7 +195,7 @@ void showFrequencies(const CipherSession* s)
     cout << "Total letters: " << report.totalLetters << endl;
     cout << "Most common letter: " << report.mostCommon << endl;
 }
-
+//end
 void autoCrack(CipherSession* s)
 {
     if (s->text[0] == '\0')
@@ -255,6 +258,11 @@ int main()
 {
     CipherSession session;
     resetSession(&session);
+    cout << "\n====================================\n";
+    cout << "          WELCOME TO CIPHERLENS\n";
+    cout << "====================================\n";
+
+    readLine("Enter your message: ", session.text, MAX_TEXT);
 
     int choice = -1;
     while (choice != 0)
@@ -267,8 +275,9 @@ int main()
 
         switch (choice)
         {
+     
         case 1:
-            readLine("Enter text: ", session.text, MAX_TEXT);
+            readLine("Enter your new message: ", session.text, MAX_TEXT);
             break;
         case 2: chooseCipher(&session);        break;
         case 3: applyCipher(&session, true);   break;
@@ -278,7 +287,13 @@ int main()
         case 7: saveToFile(&session);          break;
         case 8: loadFromFile(&session);        break;
         case 9: showSession(&session);         break;
-        case 0: cout << "Goodbye!" << endl;    break;
+        case 0: cout << "\n====================================" << endl;
+            cout << "       THANK YOU FOR USING           " << endl;
+            cout << "           CIPHERLENS!                " << endl;
+            cout << "   Keep your messages encrypted!     " << endl;
+            cout << "====================================" << endl;
+            cout << "           Goodbye!                  " << endl;
+            break;
         default: cout << "Invalid choice, try again." << endl;
         }
     }
