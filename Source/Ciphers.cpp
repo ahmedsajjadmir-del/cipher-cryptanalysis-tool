@@ -40,7 +40,7 @@ void caesarDecrypt(char* text, int shift)
 }
 
 // -------------------------------------------------------------- Vigenere
-
+//start
 bool isValidVigenereKey(const char* key)
 {
     if (*key == '\0')
@@ -53,7 +53,7 @@ bool isValidVigenereKey(const char* key)
     }
     return true;
 }
-
+//end
 // direction = +1 to encrypt, -1 to decrypt
 static void vigenere(char* text, const char* key, int direction)
 {
