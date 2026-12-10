@@ -259,7 +259,7 @@ int main()
     CipherSession session;
     resetSession(&session);
     cout << "\n====================================\n";
-    cout << "          WELCOME TO CIPHERLENS\n";
+    cout << "          WELCOME TO CIPHERLAB\n";
     cout << "====================================\n";
 
     readLine("Enter your message: ", session.text, MAX_TEXT);
@@ -289,7 +289,7 @@ int main()
         case 9: showSession(&session);         break;
         case 0: cout << "\n====================================" << endl;
             cout << "       THANK YOU FOR USING           " << endl;
-            cout << "           CIPHERLENS!                " << endl;
+            cout << "           CIPHERLAB!                " << endl;
             cout << "   Keep your messages encrypted!     " << endl;
             cout << "====================================" << endl;
             cout << "           Goodbye!                  " << endl;
